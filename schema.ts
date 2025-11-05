@@ -11,7 +11,9 @@ import {
 } from '@keystone-6/core/fields'
 import { document } from '@keystone-6/fields-document'
 import { type Lists } from '.keystone/types'
+import dotenv from 'dotenv'
 
+dotenv.config()
 
 const cloudinary = {
   cloudName: process.env.CLOUDINARY_CLOUD_NAME || '',
@@ -129,7 +131,7 @@ export const lists = {
     // this is the fields for our Tag list
     fields: {
       name: text(),
-      // this can be helpful to find out all the Posts associated with a Tag
+  
       posts: relationship({ ref: 'Post.tags', many: true }),
     },
   }),
